@@ -17,7 +17,7 @@ default = ["serde"]
 
 [dependencies]
 serde = { version = "1.0", optional = true }
-symengine-sys = "0.1"
+symengine-sys = { path = "sys", version = "0.1" }
 
 [dev-dependencies]
 bincode = "1.2"

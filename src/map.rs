@@ -135,7 +135,7 @@ where
     }
 
     pub fn len(&self) -> u64 {
-        unsafe { mapbasicbasic_size(self.basic) }
+        unsafe { mapbasicbasic_size(self.basic) as u64 }
     }
 }
 

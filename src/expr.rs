@@ -40,8 +40,9 @@ impl Expression {
 impl Default for Expression {
     fn default() -> Self {
         unsafe {
-            let mut basic = std::mem::MaybeUninit::uninit().assume_init();
-            basic_new_stack(&mut basic);
+            let mut basic = std::mem::MaybeUninit::uninit();
+            basic_new_stack(basic.as_mut_ptr());
+            let basic = basic.assume_init();
 
             Self {
                 basic: UnsafeCell::new(basic),
@@ -101,8 +102,8 @@ impl Expression {
         rhs: Self,
         op: unsafe extern "C" fn(
             *mut basic_struct,
-            *mut basic_struct,
-            *mut basic_struct,
+            *const basic_struct,
+            *const basic_struct,
         ) -> CWRAPPER_OUTPUT_TYPE,
     ) -> Self {
         let out = Self::default();
@@ -115,7 +116,7 @@ impl Expression {
     fn cmp_eq_op(
         &self,
         rhs: &Self,
-        op: unsafe extern "C" fn(*mut basic_struct, *mut basic_struct) -> i32,
+        op: unsafe extern "C" fn(*const basic_struct, *const basic_struct) -> i32,
     ) -> bool {
         unsafe { op(self.basic.get(), rhs.basic.get()) == 1 }
     }
